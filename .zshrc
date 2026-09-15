@@ -75,7 +75,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-interactive-cd zsh-navigation-tools fzf)
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-interactive-cd)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -111,29 +111,15 @@ source $ZSH/oh-my-zsh.sh
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-. "$HOME/.local/bin/env"
 
-# nvim config
-export EDITOR=nvim
-alias  vi=nvim
-alias  vim=nvim
-# Zoxide config for fast navigation
-eval "$(zoxide init zsh)"
-alias cd='z'
 
-# EZA_COLORS + LS_COLORS scheme for Gruber Darker
-export EZA_COLORS="xx=38;5;236:da=38;5;87:di=38;5;203;1:fi=38;5;255:ex=38;5;148;1:ln=38;5;220:lp=38;5;87:or=38;5;203:sn=38;5;172;0:sb=38;5;214:uu=38;5;245:un=38;5;245:gu=38;5;245:gn=38;5;245:ur=38;5;248:uw=38;5;208:ux=38;5;148;1:ue=38;5;148:gr=38;5;242:gw=38;5;242:gx=38;5;242:tr=38;5;240:tw=38;5;240:tx=38;5;240:xa=38;5;236"
-export LS_COLORS=$(echo $LS_COLORS | tr ':' '\n' | grep -v "^da=" | tr '\n' ':' | sed 's/:$//')
+# useful aliases
 
-# MAK's aliases:
-
-alias l='eza --grid --color=always --group-directories-first --icons=always'
-alias ls='eza -l  --color=always --group-directories-first --icons=always'
-alias la='eza -a  --color=always --group-directories-first --icons=always'
-alias ll='eza -lh --grid --color=always --group-directories-first --icons=always'
-alias lla='eza -lah --color=always --group-directories-first --icons=always'
-alias lt='eza -aT --color=always --group-directories-first --icons=always'
-alias l.="eza -a | grep -e '^\.'"
+alias ls='eza -al --color=always --group-directories-first --icons=always' # preferred listing
+alias la='eza -a --color=always --group-directories-first --icons=always'  # all files and dirs
+alias ll='eza -l --color=always --group-directories-first --icons=always'  # long format
+alias lt='eza -aT --color=always --group-directories-first --icons=always' # tree listing
+alias l.="eza -a | grep -e '^\.'"                                     # show only dotfiles
 
 # cd aliases 
 alias ..='cd ..'       # Go back one level
@@ -144,21 +130,8 @@ alias back='cd -'      # Return to the previous directory
 alias md='mkdir -p'
 alias rd='rmdir'
 
+# dirs color
+export EZA_COLORS="di=38;5;124;1"
 
-unalias lsa 2>/dev/null
-unalias lta 2>/dev/null
-
-
-# git color scheme
-git config --global color.status.added "148"
-git config --global color.status.changed "172"
-git config --global color.status.untracked "87"
-
-
-peek() {
-  local dir=$(find . -maxdepth 1 -type d | fzf --preview 'eza -lh --color=always --group-directories-first --icons=always {}')
-  if [[ -n "$dir" ]]; then
-    cd "$dir"
-  fi
-}
-alias python=/usr/bin/python3
+# bat alias
+alias bat='batcat'
